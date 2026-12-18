@@ -31,6 +31,7 @@ import RoleToMenuPermission from "views/screens/roletomenupermission/index.js";
 import AuditLog from "views/screens/auditlog/index.js";
 import ErrorLog from "views/screens/errorlog/index.js";
 import InspectionReportEntry from "views/screens/inspectionreportentry/index.js";
+import InspectionStatusUpdate from "views/screens/inspectionstatusupdate/index.js";
 import DefectDescriptionReport from "views/screens/defectdescriptionreport/index.js";
 import BulkReportDownload from "views/screens/bulkreportdownload/index.js";
 import InspectionCompletionReport from "views/screens/inspectioncompletionreport/index.js";
@@ -85,6 +86,7 @@ ReactDOM.render(
             <Route path="/auditlog" render={(props) => <AuditLog {...props} />} />
             <Route path="/errorlog" render={(props) => <ErrorLog {...props} />} />
             <Route path="/inspectionreportentry" render={(props) => <InspectionReportEntry {...props} />} />
+            <Route path="/inspectionstatusupdate" render={(props) => <InspectionStatusUpdate {...props} />} />
             <Route path="/defectdescriptionreport" render={(props) => <DefectDescriptionReport {...props} />} />
             <Route path="/bulkreportdownload" render={(props) => <BulkReportDownload {...props} />} />
             <Route path="/inspectioncompletionreport" render={(props) => <InspectionCompletionReport {...props} />} />

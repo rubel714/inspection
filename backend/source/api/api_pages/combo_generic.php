@@ -22,6 +22,18 @@ switch ($task) {
 	case "TemplateList":
 		$returnData = TemplateList($data);
 		break;
+	case "InspectionTypeList":
+		$returnData = LookupList("t_inspection_type", "InspectionTypeId", "InspectionTypeName");
+		break;
+	case "InspectionResultList":
+		$returnData = LookupList("t_inspection_result", "InspectionResultId", "InspectionResultName");
+		break;
+	case "ReasonForFailureList":
+		$returnData = LookupList("t_reason_for_failure", "ReasonForFailureId", "ReasonForFailureName");
+		break;
+	case "InspectionProductCategoryList":
+		$returnData = LookupList("t_product_category", "ProductCategoryId", "ProductCategoryName");
+		break;
 
 
 
@@ -644,6 +656,33 @@ function InstallationTransactionList($data)
 
 
 
+
+
+/**Id/name list of an inspection dropdown table, in id order (same order as the requirement document).
+ * Table and column names are fixed by the switch above, never taken from the request. */
+function LookupList($table, $idColumn, $nameColumn)
+{
+	try {
+
+		$dbh = new Db();
+		$query = "SELECT `$idColumn` id, `$nameColumn` `name`
+	 			 	FROM `$table`
+					ORDER BY `$idColumn`;";
+
+		$resultdata = $dbh->query($query);
+
+		$returnData = [
+			"success" => 1,
+			"status" => 200,
+			"message" => "",
+			"datalist" => $resultdata
+		];
+	} catch (PDOException $e) {
+		$returnData = msg(0, 500, $e->getMessage());
+	}
+
+	return $returnData;
+}
 
 
 function ProductCategoryList($data)

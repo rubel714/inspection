@@ -266,6 +266,17 @@ function AfterLoginNavbar(props) {
                       </li>
                     )}
 
+                    {menuShowPermision("inspectionstatusupdate") === 1 && (
+                      <li>
+                        <a
+                          href="javascript:void(0)"
+                          onClick={() => props.history.push("inspectionstatusupdate")}
+                        >
+                          Inspection Status Update
+                        </a>
+                      </li>
+                    )}
+
                     
 
                      {/* {menuShowPermision("machine") === 1 && (
