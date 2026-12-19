@@ -18,7 +18,7 @@ switch ($task) {
 		break;
 }
 
-/**Inspection report list with the 4 status fields */
+/**Inspection report list with the 4 status fields and PO Number */
 function getDataList($data)
 {
 
@@ -34,7 +34,8 @@ function getDataList($data)
 		a.InspectionTypeId, IFNULL(f.InspectionTypeName,'') AS InspectionTypeName,
 		a.InspectionResultId, IFNULL(g.InspectionResultName,'') AS InspectionResultName,
 		a.ReasonForFailureId, IFNULL(h.ReasonForFailureName,'') AS ReasonForFailureName,
-		a.ProductCategoryId, IFNULL(i.ProductCategoryName,'') AS ProductCategoryName
+		a.ProductCategoryId, IFNULL(i.ProductCategoryName,'') AS ProductCategoryName,
+		IFNULL(a.PONumber,'') AS PONumber
 	   FROM `t_transaction` a
 	   INNER JOIN `t_status` c ON a.`StatusId` = c.`StatusId`
 	   LEFT JOIN `t_template` d ON a.`TemplateId` = d.`TemplateId`
@@ -72,7 +73,7 @@ function nullableId($value)
 	return $id > 0 ? $id : null;
 }
 
-/**Only InspectionTypeId, InspectionResultId, ReasonForFailureId and ProductCategoryId are updated. All are optional. */
+/**Only InspectionTypeId, InspectionResultId, ReasonForFailureId, ProductCategoryId and PONumber are updated. All are optional. */
 function dataAddEdit($data)
 {
 
@@ -93,13 +94,20 @@ function dataAddEdit($data)
 		$ReasonForFailureId = nullableId(isset($data->rowData->ReasonForFailureId) ? $data->rowData->ReasonForFailureId : null);
 		$ProductCategoryId = nullableId(isset($data->rowData->ProductCategoryId) ? $data->rowData->ProductCategoryId : null);
 
+		// Free text. Blank is stored as NULL
+		$PONumber = isset($data->rowData->PONumber) ? trim($data->rowData->PONumber) : "";
+		if (mb_strlen($PONumber) > 150) {
+			return $returnData = msg(0, 500, 'PO Number per Inspection can not be more than 150 characters.');
+		}
+		$PONumber = ($PONumber === "") ? null : $PONumber;
+
 		try {
 			$aQuerys = array();
 
 			$u = new updateq();
 			$u->table = 't_transaction';
-			$u->columns = ['InspectionTypeId', 'InspectionResultId', 'ReasonForFailureId', 'ProductCategoryId'];
-			$u->values = [$InspectionTypeId, $InspectionResultId, $ReasonForFailureId, $ProductCategoryId];
+			$u->columns = ['InspectionTypeId', 'InspectionResultId', 'ReasonForFailureId', 'ProductCategoryId', 'PONumber'];
+			$u->values = [$InspectionTypeId, $InspectionResultId, $ReasonForFailureId, $ProductCategoryId, $PONumber];
 			$u->pks = ['TransactionId'];
 			$u->pk_values = [$id];
 			$u->build_query();

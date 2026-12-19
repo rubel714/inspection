@@ -44,7 +44,7 @@ const InspectionStatusUpdate = (props) => {
       visible: true,
       sort: true,
       filter: true,
-      width: "10%",
+      width: "7%",
     },
     {
       field: "TransactionDate",
@@ -79,6 +79,7 @@ const InspectionStatusUpdate = (props) => {
       sort: true,
       filter: true,
     },
+
     {
       field: "InspectionTypeName",
       label: "Inspection Type",
@@ -86,7 +87,7 @@ const InspectionStatusUpdate = (props) => {
       visible: true,
       sort: true,
       filter: true,
-      width: "13%",
+      width: "10%",
     },
     {
       field: "InspectionResultName",
@@ -95,7 +96,7 @@ const InspectionStatusUpdate = (props) => {
       visible: true,
       sort: true,
       filter: true,
-      width: "8%",
+      width: "5%",
     },
     {
       field: "ReasonForFailureName",
@@ -104,7 +105,7 @@ const InspectionStatusUpdate = (props) => {
       visible: true,
       sort: true,
       filter: true,
-      width: "9%",
+      width: "8%",
     },
     {
       field: "ProductCategoryName",
@@ -113,7 +114,16 @@ const InspectionStatusUpdate = (props) => {
       visible: true,
       sort: true,
       filter: true,
-      width: "13%",
+      width: "10%",
+    },
+        {
+      field: "PONumber",
+      label: "PO Number per Inspection",
+      align: "left",
+      visible: true,
+      sort: true,
+      filter: true,
+      width: "7%",
     },
     {
       field: "StatusName",
@@ -122,12 +132,12 @@ const InspectionStatusUpdate = (props) => {
       visible: true,
       sort: true,
       filter: true,
-      width: "6%",
+      width: "5%",
     },
     {
       field: "custom",
       label: "Action",
-      width: "5%",
+      width: "4%",
       align: "center",
       visible: true,
       sort: false,

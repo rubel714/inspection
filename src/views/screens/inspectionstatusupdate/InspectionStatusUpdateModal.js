@@ -9,8 +9,9 @@ import {
 import Autocomplete from "@material-ui/lab/Autocomplete";
 import { Typography, TextField } from "@material-ui/core";
 
-/**The only editable fields of this page. All are optional dropdowns.
- * action = combo_generic.php action that returns the dropdown list */
+/**Editable dropdowns of this page. All are optional.
+ * action = combo_generic.php action that returns the dropdown list
+ * (PO Number per inspection is the only other editable field, a free text) */
 const dropdownFields = [
   {
     name: "InspectionTypeId",
@@ -67,6 +68,13 @@ const InspectionStatusUpdateModal = (props) => {
     setCurrentRow(data);
   };
 
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    let data = { ...currentRow };
+    data[name] = value;
+    setCurrentRow(data);
+  };
+
   /**Selected option of a dropdown. Not selected (null/""/0) = blank first option */
   function getSelectedOption(field) {
     let list = dropdownLists[field.name];
@@ -91,6 +99,7 @@ const InspectionStatusUpdateModal = (props) => {
         InspectionResultId: currentRow.InspectionResultId,
         ReasonForFailureId: currentRow.ReasonForFailureId,
         ProductCategoryId: currentRow.ProductCategoryId,
+        PONumber: currentRow.PONumber,
       },
     };
 
@@ -190,6 +199,19 @@ const InspectionStatusUpdateModal = (props) => {
           <div class="contactmodalBody pt-10">
             {dropdownControl(dropdownFields[2])}
             {dropdownControl(dropdownFields[3])}
+          </div>
+
+          <div class="contactmodalBody pt-10">
+            <label>PO Number per Inspection</label>
+            <input
+              type="text"
+              id="PONumber"
+              name="PONumber"
+              maxLength={150}
+              placeholder="Enter PO Number per Inspection"
+              value={currentRow.PONumber || ""}
+              onChange={(e) => handleChange(e)}
+            />
           </div>
 
           <div class="modalItem">
