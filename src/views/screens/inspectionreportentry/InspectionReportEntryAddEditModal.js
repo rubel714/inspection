@@ -300,7 +300,7 @@ const InspectionReportEntryAddEditModal = (props) => {
       {/* <!-- GROUP MODAL START --> */}
       <div id="groupModal" class="modal">
         {/* <!-- Modal content --> */}
-        <div class="modal-content-reportblock">
+        <div class="modal-content-reportblock" style={{ width: "60%" }}>
           <div class="modalHeader">
             <h4>Add/Edit Inspection Report</h4>
           </div>
